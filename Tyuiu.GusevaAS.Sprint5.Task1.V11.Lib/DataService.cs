@@ -11,7 +11,6 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11.Lib
             string path = Path.Combine(Path.GetTempPath(), "OutPutFileTask1.txt");
 
             FileInfo fileInfo = new FileInfo(path);
-
             if (fileInfo.Exists)
             {
                 fileInfo.Delete();
@@ -38,15 +37,14 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11.Lib
 
                 if (x != stopValue)
                 {
-                    File.AppendAllText(path, $"{x}\t{strY}" + Environment.NewLine);
+                    File.AppendAllText(path, $"{strY}" + Environment.NewLine);
                 }
                 else
                 {
-                    File.AppendAllText(path, $"{x}\t{strY}");
+                    File.AppendAllText(path, $"{strY}");
                 }
             }
 
-            // 7. Возвращаем путь
             return path;
         }
     }

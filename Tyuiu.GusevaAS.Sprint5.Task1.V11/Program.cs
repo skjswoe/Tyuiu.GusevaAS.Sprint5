@@ -21,7 +21,6 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11
             Console.WriteLine("* Произвести табулирование на диапазоне [-5; 5] с шагом 1.                *");
             Console.WriteLine("* Результат сохранить в текстовый файл и вывести на консоль в таблицу.    *");
             Console.WriteLine("***************************************************************************");
-
             int startValue = -5;
             int stopValue = 5;
 
