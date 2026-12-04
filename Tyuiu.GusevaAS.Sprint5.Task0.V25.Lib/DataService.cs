@@ -9,12 +9,15 @@ namespace Tyuiu.GusevaAS.Sprint5.Task0.V25.Lib
         {
             string path = Path.Combine(Path.GetTempPath(), "OutPutFileTask0.txt");
 
+            FileInfo fileInfo = new FileInfo(path);
+
             double numerator = 3 * Math.Pow(x, 4) + 1;
             double denominator = Math.Pow(x, 3);
             double y = numerator / denominator;
             y = Math.Round(y, 3);
 
             File.WriteAllText(path, Convert.ToString(y));
+
             return path;
         }
     }

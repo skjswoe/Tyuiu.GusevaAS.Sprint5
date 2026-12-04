@@ -11,7 +11,12 @@ namespace Tyuiu.GusevaAS.Sprint5.Task0.V25.Test
         {
             DataService ds = new DataService();
             string path = ds.SaveToFileTextData(3);
-            Assert.IsTrue(File.Exists(path));
+
+            FileInfo fileInfo = new FileInfo(path);
+            bool fileExists = fileInfo.Exists;
+            bool wait = true;
+            Assert.AreEqual(wait, fileExists);
+
             string result = File.ReadAllText(path);
             Assert.AreEqual("9,037", result);
         }
