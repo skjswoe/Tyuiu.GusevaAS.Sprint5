@@ -10,18 +10,19 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11.Lib
         {
             string path = Path.Combine(Path.GetTempPath(), "OutPutFileTask1.txt");
 
-            if (File.Exists(path))
+            FileInfo fileInfo = new FileInfo(path);
+
+            if (fileInfo.Exists)
             {
-                File.Delete(path);
+                fileInfo.Delete();
             }
 
-            StringBuilder sb = new StringBuilder();
+            double y;
+            string strY;
 
             for (int x = startValue; x <= stopValue; x++)
             {
                 double denominator = 3 * x - 1;
-                double y;
-
                 if (denominator == 0)
                 {
                     y = 0;
@@ -33,10 +34,19 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11.Lib
                 }
 
                 y = Math.Round(y, 2);
+                strY = Convert.ToString(y);
 
-                sb.AppendLine($"{x}\t{y}");
+                if (x != stopValue)
+                {
+                    File.AppendAllText(path, $"{x}\t{strY}" + Environment.NewLine);
+                }
+                else
+                {
+                    File.AppendAllText(path, $"{x}\t{strY}");
+                }
             }
-            File.WriteAllText(path, sb.ToString());
+
+            // 7. Возвращаем путь
             return path;
         }
     }

@@ -22,16 +22,16 @@ namespace Tyuiu.GusevaAS.Sprint5.Task1.V11
             Console.WriteLine("* Результат сохранить в текстовый файл и вывести на консоль в таблицу.    *");
             Console.WriteLine("***************************************************************************");
 
-            int x = 3;
-            Console.WriteLine($"Значение x = {x}");
+            int startValue = -5;
+            int stopValue = 5;
+
+            Console.WriteLine($"Диапазон: от {startValue} до {stopValue}");
 
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
-            string res = ds.SaveToFileTextData(x);
-            string resultText = File.ReadAllText(res);
-
+            string res = ds.SaveToFileTextData(startValue, stopValue);
             Console.WriteLine("Файл сохранен: " + res);
 
             Console.ReadLine();
