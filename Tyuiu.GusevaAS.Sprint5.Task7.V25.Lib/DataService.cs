@@ -9,7 +9,7 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib
     {
         public string LoadDataAndSave(string path)
         {
-            string pathSaveFile = @"C:\Users\alice\source\repos\Tyuiu.GusevaAS.Sprint5\Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib\bin\Debug\net8.0\OutPutDataFileTask7V25.txt";
+            string pathSaveFile = Path.Combine(Path.GetTempPath(), "OutPutDataFileTask7V25.txt");
 
             string result = "";
 
@@ -20,6 +20,7 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib
                 {
                     string cleanedLine = Regex.Replace(line, @"\b[a-zA-Z]+\b", "");
                     cleanedLine = Regex.Replace(cleanedLine, @"\s+", " ").Trim();
+
                     result += cleanedLine + Environment.NewLine;
                 }
             }

@@ -11,7 +11,14 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Test
         public void CheckedExistsFile()
         {
             DataService ds = new DataService();
-            string path = @"C:\Users\alice\source\repos\Tyuiu.GusevaAS.Sprint5\Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib\bin\Debug\net8.0\InPutDataFileTask7V25.txt";
+
+            string path = @"C:\DataSprint5\InPutDataFileTask7V25.txt";
+
+            if (!File.Exists(path))
+            {
+                Directory.CreateDirectory(@"C:\DataSprint5\");
+                File.WriteAllText(path, "Hello, Мир! Это Is My First Program.");
+            }
 
             string pathSaveFile = ds.LoadDataAndSave(path);
 
