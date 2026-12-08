@@ -21,8 +21,6 @@ namespace Tyuiu.GusevaAS.Sprint5.Task3.V28
             Console.WriteLine("* сохранить в бинарный файл OutPutFileTask3.bin и вывести на консоль.     *");
             Console.WriteLine("* Округлить до трёх знаков после запятой.                                 *");
             Console.WriteLine("***************************************************************************");
-            Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
-            Console.WriteLine("***************************************************************************");
 
             int x = 3;
             Console.WriteLine($"Значение x = {x}");
