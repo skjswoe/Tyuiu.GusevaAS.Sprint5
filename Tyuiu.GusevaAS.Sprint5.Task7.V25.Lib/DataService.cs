@@ -18,15 +18,16 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
-                    string cleanedLine = Regex.Replace(line, @"\b[a-zA-Z]+\b", "");
-                    cleanedLine = Regex.Replace(cleanedLine, @"\s+", " ").Trim();
 
-                    result += cleanedLine + Environment.NewLine;
+                    string cleanedLine = Regex.Replace(line, @"\b[a-zA-Z]+\b", "");
+                    cleanedLine = Regex.Replace(cleanedLine, @"\s+", " ");
+                    cleanedLine = Regex.Replace(cleanedLine, @"\s+([.,!?])", "$1");
+
+                    result += cleanedLine.Trim() + Environment.NewLine;
                 }
             }
 
             File.WriteAllText(pathSaveFile, result.Trim());
-
             return pathSaveFile;
         }
     }
