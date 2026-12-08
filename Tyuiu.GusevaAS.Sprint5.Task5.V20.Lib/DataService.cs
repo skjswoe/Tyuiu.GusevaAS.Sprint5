@@ -1,6 +1,5 @@
-﻿using System.Globalization;
+﻿using System;
 using System.IO;
-using System.Text;
 using tyuiu.cources.programming.interfaces.Sprint5;
 
 namespace Tyuiu.GusevaAS.Sprint5.Task5.V20.Lib
@@ -17,12 +16,19 @@ namespace Tyuiu.GusevaAS.Sprint5.Task5.V20.Lib
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
-                    double number = Convert.ToDouble(line);
+                    string[] parts = line.Split(' ');
 
-                    if (number == Math.Floor(number) && number >= -10 && number <= 10)
+                    foreach (string part in parts)
                     {
-                        sum += number;
-                        count++;
+                        if (string.IsNullOrWhiteSpace(part)) continue;
+
+                        double number = Convert.ToDouble(part.Replace('.', ','));
+
+                        if (number == Math.Floor(number) && number >= -10 && number <= 10)
+                        {
+                            sum += number;
+                            count++;
+                        }
                     }
                 }
             }
