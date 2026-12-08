@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.IO;
+﻿using System.IO;
 using Tyuiu.GusevaAS.Sprint5.Task5.V20.Lib;
 
 namespace Tyuiu.GusevaAS.Sprint5.Task5.V20.Test
