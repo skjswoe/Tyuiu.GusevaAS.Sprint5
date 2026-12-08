@@ -22,7 +22,7 @@ namespace Tyuiu.GusevaAS.Sprint5.Task4.V17
             Console.WriteLine("* консоль. Округлить до трёх знаков.                                      *");
             Console.WriteLine("***************************************************************************");
 
-            string path = @"C:\Users\alice\source\repos\Tyuiu.GusevaAS.Sprint5\Tyuiu.GusevaAS.Sprint5.Task4.V17.Lib\bin\Debug\net8.0\InPutDataFileTask4V17.txt"; ";
+            string path = @"C:\Users\alice\source\repos\Tyuiu.GusevaAS.Sprint5\Tyuiu.GusevaAS.Sprint5.Task4.V17.Lib\bin\Debug\net8.0\InPutDataFileTask4V17.txt";
 
             Console.WriteLine("Данные находятся в файле: " + path);
 
