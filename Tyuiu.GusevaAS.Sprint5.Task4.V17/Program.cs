@@ -26,13 +26,12 @@ namespace Tyuiu.GusevaAS.Sprint5.Task4.V17
 
             Console.WriteLine("Данные находятся в файле: " + path);
 
-            Console.WriteLine();
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
             double res = ds.LoadFromDataFile(path);
-            Console.WriteLine("Значение функции = " + res);
+            Console.WriteLine("Результат = " + res);
 
             Console.ReadLine();
         }

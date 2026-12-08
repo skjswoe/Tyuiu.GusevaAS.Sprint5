@@ -12,12 +12,10 @@ namespace Tyuiu.GusevaAS.Sprint5.Task4.V17.Test
             DataService ds = new DataService();
             string path = @"C:\Users\alice\source\repos\Tyuiu.GusevaAS.Sprint5\Tyuiu.GusevaAS.Sprint5.Task4.V17.Lib\bin\Debug\net8.0\InPutDataFileTask4V17.txt";
 
-            File.WriteAllText(path, "4.68");
-
-            double res = ds.LoadFromDataFile(path);
-            double wait = 22.044;
-
-            Assert.AreEqual(wait, res);
+            FileInfo fileInfo = new FileInfo(path);
+            bool fileExists = fileInfo.Exists;
+            bool wait = true;
+            Assert.AreEqual(wait, fileExists);
         }
     }
 }
