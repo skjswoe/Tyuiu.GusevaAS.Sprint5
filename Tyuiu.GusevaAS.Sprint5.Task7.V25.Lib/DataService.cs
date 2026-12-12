@@ -19,9 +19,9 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib
 
             string text = File.ReadAllText(path);
 
-            string result = Regex.Replace(text, @"\s*[a-zA-Z]+,?\s*", " ");
-
-            result = Regex.Replace(result, @"\s+([.!?])", "$1").Trim();
+            string result = Regex.Replace(text, @"[a-zA-Z]+", "");
+            result = Regex.Replace(result, @" {2,}", " ");
+            result = Regex.Replace(result, @" +\.", ".").Trim();
 
             File.WriteAllText(pathSaveFile, result);
             return pathSaveFile;
