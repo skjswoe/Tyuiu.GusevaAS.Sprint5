@@ -11,23 +11,19 @@ namespace Tyuiu.GusevaAS.Sprint5.Task7.V25.Lib
         {
             string pathSaveFile = Path.Combine(Path.GetTempPath(), "OutPutDataFileTask7V25.txt");
 
-            string result = "";
-
-            using (StreamReader reader = new StreamReader(path))
+            FileInfo fileInfo = new FileInfo(pathSaveFile);
+            if (fileInfo.Exists)
             {
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-
-                    string cleanedLine = Regex.Replace(line, @"\b[a-zA-Z]+\b", "");
-                    cleanedLine = Regex.Replace(cleanedLine, @"\s+", " ");
-                    cleanedLine = Regex.Replace(cleanedLine, @"\s+([.,!?])", "$1");
-
-                    result += cleanedLine.Trim() + Environment.NewLine;
-                }
+                File.Delete(pathSaveFile);
             }
 
-            File.WriteAllText(pathSaveFile, result.Trim());
+            string text = File.ReadAllText(path);
+
+            string result = Regex.Replace(text, @"\s*[a-zA-Z]+,?\s*", " ");
+
+            result = Regex.Replace(result, @"\s+([.!?])", "$1").Trim();
+
+            File.WriteAllText(pathSaveFile, result);
             return pathSaveFile;
         }
     }
